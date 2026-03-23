@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConnectPulse - LinkedIn Lead Extractor",
+  "version": "1.0",
+  "description": "Automatically extract and display contact details from LinkedIn profiles with a premium interface.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon128.png"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/in/*",
+        "https://*.linkedin.com/sales/profile/*",
+        "https://*.linkedin.com/sales/people/*"
+      ],
+      "js": ["content.js"],
+      "css": ["inject.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
